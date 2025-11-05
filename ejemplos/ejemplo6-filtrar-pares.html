@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Filtrar Pares</title>
+  <style>
+    body { font-family: Arial; background: #f7f9fc; padding: 20px; color: #333; }
+    h1 { color: #0066cc; }
+    button { background: #007bff; color: white; padding: 8px 12px; border: none; border-radius: 6px; cursor: pointer; }
+    button:hover { background: #0056b3; }
+    a { display: inline-block; margin-top: 20px; color: #007bff; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <h1>Ejemplo 6: Filtrar Números Pares</h1>
+  <p>Este programa recorre un vector y guarda solo los números pares en un nuevo arreglo.</p>
+
+  <button onclick="filtrarPares()">Ejecutar Ejemplo</button>
+  <p id="resultado"></p>
+
+  <a href="../index.html">← Volver al índice</a>
+
+  <script>
+    function filtrarPares() {
+      // Creamos un vector con varios números
+      let numeros = [5, 8, 13, 2, 10, 7, 6];
+
+      // Creamos un nuevo arreglo vacío para guardar los pares
+      let pares = [];
+
+      // Usamos un ciclo for para revisar uno por uno
+      for (let i = 0; i < numeros.length; i++) {
+        console.log("Revisando número:", numeros[i]);
+
+        // Si el número es divisible entre 2, es par
+        if (numeros[i] % 2 === 0) {
+          console.log("Es par:", numeros[i]);
+          pares.push(numeros[i]); // Lo agregamos al nuevo arreglo
+        } else {
+          console.log("No es par:", numeros[i]);
+        }
+      }
+
+      // Mostramos los resultados
+      console.log("Números originales:", numeros);
+      console.log("Números pares:", pares);
+      document.getElementById("resultado").innerText = 
+        "Números pares encontrados: [" + pares.join(", ") + "]";
+    }
+  </script>
+</body>
+</html>

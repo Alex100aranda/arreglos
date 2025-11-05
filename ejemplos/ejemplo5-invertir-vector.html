@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invertir Vector</title>
+  <style>
+    body { font-family: Arial; background: #f7f9fc; padding: 20px; color: #333; }
+    h1 { color: #0066cc; }
+    button { background: #007bff; color: white; padding: 8px 12px; border: none; border-radius: 6px; cursor: pointer; }
+    button:hover { background: #0056b3; }
+    a { display: inline-block; margin-top: 20px; color: #007bff; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <h1>Ejemplo 5: Invertir los valores de un vector</h1>
+  <p>Este programa toma un arreglo de números y lo muestra al revés, explicando cómo se recorre.</p>
+
+  <button onclick="invertirVector()">Ejecutar Ejemplo</button>
+  <p id="resultado"></p>
+
+  <a href="../index.html">← Volver al índice</a>
+
+  <script>
+    function invertirVector() {
+      // Declaramos el vector original
+      let numeros = [1, 2, 3, 4, 5];
+
+      // Creamos un nuevo vector vacío donde guardaremos el invertido
+      let invertido = [];
+
+      // Recorremos el vector desde el último elemento hasta el primero
+      for (let i = numeros.length - 1; i >= 0; i--) {
+        console.log("Tomando el número:", numeros[i]);
+        invertido.push(numeros[i]); // Agregamos el número al nuevo vector
+      }
+
+      // Mostramos ambos vectores
+      console.log("Vector original:", numeros);
+      console.log("Vector invertido:", invertido);
+
+      // Mostramos el resultado visualmente
+      document.getElementById("resultado").innerText = 
+        "Original: [" + numeros.join(", ") + "] → Invertido: [" + invertido.join(", ") + "]";
+    }
+  </script>
+</body>
+</html>

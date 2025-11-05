@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suma del Vector</title>
+  <style>
+    body { font-family: Arial; background: #f7f9fc; padding: 20px; color: #333; }
+    h1 { color: #0066cc; }
+    button { background: #007bff; color: white; padding: 8px 12px; border: none; border-radius: 6px; cursor: pointer; }
+    button:hover { background: #0056b3; }
+    a { display: inline-block; margin-top: 20px; color: #007bff; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <h1>Ejemplo 1: Suma de todos los valores de un vector</h1>
+  <p>Este programa recorre un arreglo de números y suma todos los valores. También veremos cómo funciona en consola.</p>
+
+  <button onclick="sumarVector()">Ejecutar Ejemplo</button>
+  <p id="resultado"></p>
+
+  <a href="../index.html">← Volver al índice</a>
+
+  <script>
+    function sumarVector() {
+      // Declaramos un vector (arreglo) con algunos números
+      // Un vector es un tipo de arreglo con una sola fila
+      let numeros = [5, 8, 2, 9, 3];
+
+      // Variable para guardar la suma total
+      let suma = 0;
+
+      // Usamos un ciclo for para recorrer el vector desde la posición 0 hasta el final
+      // El ciclo se repite mientras i sea menor que la cantidad de elementos (length)
+      for (let i = 0; i < numeros.length; i++) {
+        console.log("Posición:", i, "Valor:", numeros[i]); // Mostramos la posición y el valor actual
+        suma = suma + numeros[i]; // Sumamos el valor actual al total
+        console.log("Suma parcial:", suma); // Mostramos cómo va aumentando la suma
+      }
+
+      // Mostramos el resultado final
+      document.getElementById("resultado").innerText = "La suma total del vector es: " + suma;
+      console.log("Suma total del vector:", suma);
+    }
+  </script>
+</body>
+</html>

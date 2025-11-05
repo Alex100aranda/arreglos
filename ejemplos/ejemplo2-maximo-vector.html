@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Máximo del Vector</title>
+  <style>
+    body { font-family: Arial; background: #f7f9fc; padding: 20px; color: #333; }
+    h1 { color: #0066cc; }
+    button { background: #007bff; color: white; padding: 8px 12px; border: none; border-radius: 6px; cursor: pointer; }
+    button:hover { background: #0056b3; }
+    a { display: inline-block; margin-top: 20px; color: #007bff; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <h1>Ejemplo 2: Encontrar el valor máximo en un vector</h1>
+  <p>Este programa recorre un arreglo y encuentra el número más grande.</p>
+
+  <button onclick="maximoVector()">Ejecutar Ejemplo</button>
+  <p id="resultado"></p>
+
+  <a href="../index.html">← Volver al índice</a>
+
+  <script>
+    function maximoVector() {
+      // Declaramos el vector (arreglo) con varios números
+      let numeros = [7, 3, 12, 5, 9];
+
+      // Asumimos que el primer número es el mayor
+      let maximo = numeros[0];
+
+      // Recorremos el vector con un ciclo for
+      for (let i = 0; i < numeros.length; i++) {
+        console.log("Revisando posición", i, "valor:", numeros[i]);
+
+        // Si encontramos un número más grande, actualizamos la variable 'maximo'
+        if (numeros[i] > maximo) {
+          console.log("Nuevo número mayor encontrado:", numeros[i]);
+          maximo = numeros[i];
+        }
+      }
+
+      // Mostramos el resultado final
+      document.getElementById("resultado").innerText = "El valor máximo del vector es: " + maximo;
+      console.log("Valor máximo encontrado:", maximo);
+    }
+  </script>
+</body>
+</html>

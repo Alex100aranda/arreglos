@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Búsqueda Lineal</title>
+  <style>
+    body { font-family: Arial; background: #f7f9fc; padding: 20px; color: #333; }
+    h1 { color: #0066cc; }
+    input, button { padding: 6px; margin-top: 5px; }
+    button { background: #007bff; color: white; border: none; border-radius: 6px; cursor: pointer; }
+    button:hover { background: #0056b3; }
+    a { display: inline-block; margin-top: 20px; color: #007bff; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <h1>Ejemplo 3: Búsqueda Lineal</h1>
+  <p>Busca un número en un vector, recorriendo cada posición una por una.</p>
+
+  <input type="number" id="buscar" placeholder="Escribe un número a buscar">
+  <button onclick="buscarNumero()">Buscar</button>
+  <p id="resultado"></p>
+
+  <a href="../index.html">← Volver al índice</a>
+
+  <script>
+    function buscarNumero() {
+      // Vector con números
+      let numeros = [10, 20, 30, 40, 50];
+      // Obtenemos el número que el usuario escribió
+      let buscado = parseInt(document.getElementById("buscar").value);
+
+      // Variable para saber si lo encontramos
+      let encontrado = false;
+
+      // Ciclo que recorre el vector posición por posición
+      for (let i = 0; i < numeros.length; i++) {
+        console.log("Revisando posición:", i, "Valor:", numeros[i]);
+        // Si el número en esta posición es igual al buscado
+        if (numeros[i] === buscado) {
+          encontrado = true;
+          document.getElementById("resultado").innerText = "Número encontrado en la posición " + i;
+          console.log("¡Número encontrado en la posición:", i, "!");
+          break; // Salimos del ciclo porque ya lo encontramos
+        }
+      }
+
+      // Si terminamos el ciclo y no lo encontramos
+      if (!encontrado) {
+        document.getElementById("resultado").innerText = "El número no se encuentra en el vector.";
+        console.log("Número no encontrado.");
+      }
+    }
+  </script>
+</body>
+</html>

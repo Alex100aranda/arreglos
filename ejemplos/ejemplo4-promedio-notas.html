@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Promedio de Notas</title>
+  <style>
+    body { font-family: Arial; background: #f7f9fc; padding: 20px; color: #333; }
+    h1 { color: #0066cc; }
+    button { background: #007bff; color: white; padding: 8px 12px; border: none; border-radius: 6px; cursor: pointer; }
+    button:hover { background: #0056b3; }
+    a { display: inline-block; margin-top: 20px; color: #007bff; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <h1>Ejemplo 4: Promedio de Notas</h1>
+  <p>Este programa calcula el promedio de un conjunto de calificaciones y determina si el estudiante aprueba o no.</p>
+
+  <button onclick="promedioNotas()">Ejecutar Ejemplo</button>
+  <p id="resultado"></p>
+
+  <a href="../index.html">← Volver al índice</a>
+
+  <script>
+    function promedioNotas() {
+      // Creamos un vector con 5 notas
+      let notas = [80, 70, 60, 90, 100];
+
+      // Variable para acumular la suma de todas las notas
+      let suma = 0;
+
+      // Recorremos el vector con un ciclo for
+      for (let i = 0; i < notas.length; i++) {
+        console.log("Posición:", i, "Nota:", notas[i]);
+        suma = suma + notas[i]; // Sumamos cada nota al total
+      }
+
+      // Calculamos el promedio dividiendo entre la cantidad de notas
+      let promedio = suma / notas.length;
+
+      // Mostramos el resultado
+      console.log("Promedio calculado:", promedio);
+      document.getElementById("resultado").innerText = "El promedio de las notas es: " + promedio.toFixed(2);
+
+      // Evaluamos si aprueba o reprueba
+      if (promedio >= 70) {
+        console.log("El estudiante aprobó 🎉");
+        document.getElementById("resultado").innerText += " → Aprobado 🎉";
+      } else {
+        console.log("El estudiante reprobó ❌");
+        document.getElementById("resultado").innerText += " → Reprobado ❌";
+      }
+    }
+  </script>
+</body>
+</html>
